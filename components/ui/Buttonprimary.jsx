@@ -13,7 +13,7 @@ export default function ButtonPrimary () {
 
     return (
         <div>
-            <Button link={"https://wa.me/message/OZRHJEC66R6LD1"}>Solicitar Orçamento</Button>
+            <Button link={"https://wa.me/5511974481546"}>Solicitar Orçamento</Button>
         </div>
     )
 
