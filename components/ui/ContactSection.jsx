@@ -84,8 +84,8 @@ export default function ContactSection() {
               </div>
               <div>
                 <h4 className="font-semibold text-gray-800">Telefone</h4>
-                <p className="text-gray-600">(11) 4002-8922</p>
-                <p className="text-gray-600">(11) 98765-4321</p>
+                <p className="text-gray-600">(15) 99753-3257</p>
+                <p className="text-gray-600">(11) 97448-1546</p>
               </div>
             </div>
 
