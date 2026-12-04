@@ -18,7 +18,7 @@ export default function AboutSection() {
           </h2>
 
           <p className="text-gray-700 mb-6 leading-relaxed">
-            A <strong>AGT</strong> é especializada em fornecer soluções completas em vidro
+            A <strong>Blindar Vidros</strong> é especializada em fornecer soluções completas em vidro
             para projetos residenciais e comerciais. Nossa equipe altamente
             qualificada trabalha com os mais modernos equipamentos e técnicas do
             mercado.
