@@ -4,7 +4,7 @@ import Footer from '../components/ui/Footer.jsx'
 
 
 export const metadata = {
-  title: 'agt vidros',
+  title: 'Blindar Vidros',
   description: 'Engenharia em tecnologia de vidros',
   icons: {
     icon: '/agtvidroslogo.svg',

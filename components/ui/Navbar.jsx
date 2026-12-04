@@ -79,7 +79,7 @@ export default function Navbar() {
         <div className="flex justify-between h-[4rem] items-center">
           {/* Logo */}
           <Link href="/">
-            <h1 className="font-semibold text-blue-800 text-[25px]" >AGT</h1>
+            <h1 className="font-semibold text-blue-800 text-[25px]" >BLINDAR</h1>
           </Link>
 
           {/* Botão Mobile */}
