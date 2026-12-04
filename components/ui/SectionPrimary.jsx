@@ -4,7 +4,7 @@ import { CheckCircleIcon } from '@heroicons/react/24/solid';
 export default function PrimarySetion(){
 
 return(
-        <div className=" bg-gray-100 relative mt-[30px] xs:mt-[50px]  sm:mt-[40px] flex items-center justify-center text-center  h-[550px] sm:h-[600px] md:h-[700px] lg:h-[800px] overflow-hidden">
+        <div className="relative bg-gray-100 flex items-center justify-center min-h-[550px] md:min-h-[700px] lg:min-h-[800px] pt-24 pb-10 overflow-hidden">
             <div className="relative py-[4rem] z-10 mr-[100px] flex flex-col items-start gap-5 sm:max-w-xl">
             <h1 className="text-[20px] mb-2 xs:text-[30px] sm:text-[60px] font-medium text-blue-800 text-left">
                 Soluções de Vidros para Seu Projeto
