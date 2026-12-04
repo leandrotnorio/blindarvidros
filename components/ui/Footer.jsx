@@ -8,7 +8,7 @@ export default function Footer() {
 
         {/* LOGO + DESCRIÇÃO */}
         <div>
-          <h1 className="text-2xl font-bold text-white">AGT</h1>
+          <h1 className="text-2xl font-bold text-white">Blindar Vidros</h1>
           <p className="mt-4 text-sm leading-relaxed">
             Soluções em vidro com qualidade e excelência há mais de 36 anos no mercado.
           </p>
@@ -58,7 +58,7 @@ export default function Footer() {
               <Phone size={16} /> (11) 4002-8922<br /> (11) 98765-4321
             </li>
             <li className="flex gap-2 items-center">
-              <Mail size={16} /> contato@agtvidros.com.br
+              <Mail size={16} /> contato@blindarvidros.com.br
             </li>
             <li className="flex gap-2 items-start">
               <MapPin size={16} />
@@ -72,7 +72,7 @@ export default function Footer() {
 
       {/* Linha inferior */}
       <div className="border-t border-gray-700 mt-12 pt-6 text-center text-sm text-gray-400">
-        © 2025 AGT. Todos os direitos reservados.
+        © 2025 Blindar Vidros. Todos os direitos reservados.
       </div>
     </footer>
   );

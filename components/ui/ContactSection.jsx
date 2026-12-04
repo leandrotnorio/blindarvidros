@@ -95,8 +95,8 @@ export default function ContactSection() {
               </div>
               <div>
                 <h4 className="font-semibold text-gray-800">E-mail</h4>
-                <p className="text-gray-600">contato@agtvidros.com.br</p>
-                <p className="text-gray-600">vendas@agtvidros.com.br</p>
+                <p className="text-gray-600">contato@blindarvidros.com.br</p>
+                <p className="text-gray-600">vendas@blindarvidros.com.br</p>
               </div>
             </div>
 
