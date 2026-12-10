@@ -22,7 +22,7 @@ export const metadata = {
   description:
     'Projetos em vidro de alto padrão para residências e empreendimentos. Mais de 36 anos de experiência, instalação profissional e conformidade com as normas de segurança.',
   icons: {
-    icon: '/agtvidroslogo.svg',
+    icon: '/blindarsemfundo.png',
   },
 }
 
