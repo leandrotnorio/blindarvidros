@@ -1,29 +1,54 @@
-import ButtonPrimary from "./Buttonprimary"
-import { CheckCircleIcon } from '@heroicons/react/24/solid';
+import ButtonPrimary from './Buttonprimary'
+import HeroArt from './HeroArt'
 
-export default function PrimarySetion(){
+const destaques = [
+  'Mais de 36 anos de experiência',
+  'Acabamento impecável',
+  'Instalação profissional',
+  'Conformidade com as normas de segurança',
+]
 
-return(
-        <div className="relative bg-gray-100 flex items-center justify-center min-h-[550px] md:min-h-[700px] lg:min-h-[800px] pt-24 pb-10 overflow-hidden">
-            <div className="relative py-[4rem] z-10 mr-[100px] flex flex-col items-start gap-5 sm:max-w-xl">
-            <h1 className="text-[20px] mb-2 xs:text-[30px] sm:text-[60px] font-medium text-blue-800 text-left">
-                Soluções de Vidros para Seu Projeto
-            </h1>
-            <p className="text-gray-700 text-lg sm:text-xl font-semibold text-left">
-                Qualidade, segurança e design para transformar seus ambientes com elegância e sofisticação.
-            </p>
-            <ul className="space-y-2 text-gray-700 text-left sm:text-lg font-medium pb-6">
-                <li className="flex items-center gap-2"><CheckCircleIcon className="w-5 h-5 text-green-600 flex-shrink-0" />Mais de 36 anos de experiência</li>
-                <li className="flex items-center gap-2"><CheckCircleIcon className="w-5 h-5 text-green-600 flex-shrink-0" />Acabamento impecável</li>
-                <li className="flex items-center gap-2"><CheckCircleIcon className="w-5 h-5 text-green-600 flex-shrink-0" />Instalação profissional</li>
-                <li className="flex items-center gap-2"><CheckCircleIcon className="w-5 h-5 text-green-600 flex-shrink-0" />Conformidade com as normas de segurança</li>
-            </ul>
-          <ButtonPrimary />
+export default function PrimarySetion() {
+  return (
+    <section
+      id="topo"
+      className="relative overflow-hidden bg-[radial-gradient(900px_520px_at_82%_38%,rgba(200,205,210,0.55),rgba(244,241,235,0)_70%)] bg-mineral"
+    >
+      <div className="mx-auto grid max-w-7xl items-center gap-14 px-6 pb-20 pt-32 lg:grid-cols-12 lg:gap-10 lg:pb-28 lg:pt-40">
+        <div className="flex flex-col gap-7 lg:col-span-7">
+          <div className="eyebrow">Engenharia em vidros · São Paulo</div>
+
+          <h1 className="font-display text-[44px] font-normal leading-[1] tracking-[-0.02em] text-grafite [text-wrap:balance] md:text-[68px] lg:text-[88px]">
+            O vidro como <em className="italic text-azul">obra de arquitetura.</em>
+          </h1>
+
+          <p className="max-w-xl text-lg leading-relaxed text-carvao/80">
+            Qualidade, segurança e design para transformar seus ambientes com elegância e
+            sofisticação. Projetamos, fabricamos e instalamos vidro para quem não aceita improviso.
+          </p>
+
+          <ul className="grid max-w-xl gap-x-8 gap-y-3 text-[15px] text-carvao sm:grid-cols-2">
+            {destaques.map((item) => (
+              <li key={item} className="flex items-start gap-3">
+                <span aria-hidden="true" className="mt-[11px] h-px w-5 shrink-0 bg-champagne" />
+                {item}
+              </li>
+            ))}
+          </ul>
+
+          <div className="mt-2 flex flex-col gap-4 sm:flex-row">
+            <ButtonPrimary>Solicitar projeto exclusivo</ButtonPrimary>
+            <ButtonPrimary href="#projetos" variant="ghost">
+              Ver projetos
+            </ButtonPrimary>
+          </div>
+          <p className="text-sm text-carvao/70">Resposta em até 24 horas.</p>
         </div>
-        <div className="flex-1 w-full max-w-[800px]">
-          <img src="/imgs/img-1.jpg" alt="Vidro em Projeto" className="w-full h-auto object-cover rounded-2xl shadow-lg"/>
+
+        <div className="lg:col-span-5">
+          <HeroArt />
         </div>
-    </div>
-    
-    )
+      </div>
+    </section>
+  )
 }

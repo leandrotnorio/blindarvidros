@@ -1,73 +1,71 @@
-'use client';
+'use client'
 
-import Image from 'next/image';
-import React, { useState } from 'react';
-import { Building2, Home, DoorClosed, PanelsTopLeft, ShowerHead, Layers } from 'lucide-react';
+import Image from 'next/image'
+import React, { useState } from 'react'
 
 const projetos = [
   {
     titulo: 'Fachada Corporativa',
     categoria: 'Comercial',
-    imagem: '/imgs/espelhos.jpg',
-    icone: Building2,
+    imagem: '/imgs/img-1.jpg',
   },
   {
     titulo: 'Portas de Vidro Escritório',
     categoria: 'Comercial',
-    imagem: '/imgs/img-guarda-corpo.jpg',
-    icone: DoorClosed,
+    imagem: '/imgs/img-janelaseportas.jpg',
   },
   {
     titulo: 'Box Residencial',
     categoria: 'Residencial',
-    imagem: '/imgs/img-personalisados.jpg',
-    icone: ShowerHead,
-  },
-  {
-    titulo: 'Sacada Envidraçada',
-    categoria: 'Residencial',
-    imagem: '/imgs/img-vidros-especiais.jpg',
-    icone: PanelsTopLeft,
-  },
-  {
-    titulo: 'Fachada de Loja',
-    categoria: 'Comercial',
-    imagem: '/imgs/espelhos.jpg',
-    icone: Layers,
-  },
-  {
-    titulo: 'Espelhos Decorativos',
-    categoria: 'Residencial',
     imagem: '/imgs/img-box-banheiros.jpg',
-    icone: Home,
   },
-];
+  {
+    titulo: 'Escada com Guarda-Corpo',
+    categoria: 'Residencial',
+    imagem: '/imgs/img-guarda-corpo.jpg',
+  },
+  {
+    titulo: 'Fachada Curva em Vidro',
+    categoria: 'Comercial',
+    imagem: '/imgs/img-vidros-especiais.jpg',
+  },
+  {
+    titulo: 'Porta de Vidro Residencial',
+    categoria: 'Residencial',
+    imagem: '/imgs/espelhos.jpg',
+  },
+]
+
+const filtros = ['Todos', 'Residencial', 'Comercial']
 
 export default function ProjetosSection() {
-  const [filtro, setFiltro] = useState('Todos');
+  const [filtro, setFiltro] = useState('Todos')
 
   const projetosFiltrados =
-    filtro === 'Todos' ? projetos : projetos.filter((p) => p.categoria === filtro);
+    filtro === 'Todos' ? projetos : projetos.filter((p) => p.categoria === filtro)
 
   return (
-    <section id='projetos' className="py-14 bg-gray-50">
-      <div className="max-w-7xl mx-auto px-6 text-center">
-        <h2 className="text-[40px] font-medium text-blue-800 mb-3">Nossos Projetos</h2>
-        <p className="text-gray-700 font-bold mb-10">
-          Conheça alguns dos projetos que já realizamos com excelência.
-        </p>
+    <section id="projetos" className="bg-grafite text-mineral">
+      <div className="mx-auto max-w-7xl px-6 py-24 lg:py-32">
+        <div className="mb-14 flex flex-col justify-between gap-8 md:flex-row md:items-end">
+          <div className="flex max-w-2xl flex-col gap-5">
+            <div className="eyebrow eyebrow-gold">Projetos</div>
+            <h2 className="font-display text-4xl font-normal leading-[1.05] tracking-[-0.015em] [text-wrap:balance] md:text-6xl">
+              Obras que sustentam o nosso nome.
+            </h2>
+          </div>
 
-        {/* Botões de Filtro */}
-        <div className="flex justify-center mb-12">
-          <div className="bg-gray-100 p-1 rounded-full flex gap-2 shadow-inner">
-            {['Todos', 'Residencial', 'Comercial'].map((cat) => (
+          <div className="flex flex-wrap gap-3" role="group" aria-label="Filtrar projetos">
+            {filtros.map((cat) => (
               <button
                 key={cat}
+                type="button"
                 onClick={() => setFiltro(cat)}
-                className={`px-6 py-2 rounded-full text-sm font-medium transition-all duration-300 ${
+                aria-pressed={filtro === cat}
+                className={`min-h-[46px] rounded-sm border px-6 text-xs font-semibold uppercase tracking-[0.16em] transition-colors duration-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-champagne ${
                   filtro === cat
-                    ? 'bg-white text-blue-700 shadow-md'
-                    : 'text-gray-700 hover:text-blue-700 hover:bg-white/70'
+                    ? 'border-champagne bg-champagne text-grafite'
+                    : 'border-carvao text-mineral hover:border-champagne hover:text-champagne'
                 }`}
               >
                 {cat}
@@ -76,36 +74,38 @@ export default function ProjetosSection() {
           </div>
         </div>
 
-        {/* Grid de Projetos */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-14">
-          {projetosFiltrados.map((projeto, index) => {
-            const Icone = projeto.icone;
-            return (
-              <div
-                key={index}
-                className="bg-white rounded-2xl overflow-hidden shadow-md hover:shadow-2xl transform transition-all duration-500 hover:-translate-y-3 hover:scale-[1.03]"
-              >
-                <div className="relative h-80 w-full">
-                  <Image
-                    src={projeto.imagem}
-                    alt={projeto.titulo}
-                    fill
-                    className="object-cover hover:brightness-105 transition-all duration-500"
-                  />
-                </div>
+        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
+          {projetosFiltrados.map((projeto) => (
+            <article
+              key={projeto.titulo}
+              className="group relative aspect-[4/5] animate-fade-up overflow-hidden border border-carvao bg-carvao transition-colors duration-500 hover:border-champagne/70 motion-reduce:animate-none"
+            >
+              <Image
+                src={projeto.imagem}
+                alt={projeto.titulo}
+                fill
+                sizes="(min-width: 1024px) 33vw, (min-width: 768px) 50vw, 100vw"
+                className="object-cover transition-transform duration-[1400ms] ease-out group-hover:scale-105"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-grafite via-grafite/30 to-transparent" />
+              <div className="glass-sheen -left-1/2 !transition-[left] duration-1000 group-hover:!left-[140%] [transform:skewX(-18deg)]" />
 
-                <div className="p-5 flex items-center justify-between text-left">
-                  <div>
-                    <h3 className="text-lg font-semibold text-gray-800">{projeto.titulo}</h3>
-                    <p className="text-sm text-gray-500">{projeto.categoria}</p>
-                  </div>
-                  <Icone className="w-6 h-6 text-blue-600" />
-                </div>
+              <div className="absolute inset-x-0 bottom-0 flex flex-col gap-2 p-7 transition-transform duration-500 group-hover:-translate-y-1">
+                <span className="text-[11px] font-semibold uppercase tracking-[0.24em] text-champagne">
+                  {projeto.categoria}
+                </span>
+                <h3 className="font-display text-[28px] font-medium leading-tight text-white">
+                  {projeto.titulo}
+                </h3>
+                <span
+                  aria-hidden="true"
+                  className="mt-2 h-px w-10 bg-champagne transition-all duration-500 group-hover:w-24"
+                />
               </div>
-            );
-          })}
+            </article>
+          ))}
         </div>
       </div>
     </section>
-  );
+  )
 }

@@ -1,47 +1,45 @@
-import { Facebook, Instagram, Linkedin, Phone, Mail, MapPin } from "lucide-react";
-import Link from "next/link";
+import Link from 'next/link'
 
 export default function Footer() {
-  return (
-    <footer className="bg-[#0B1220] text-gray-300 py-16 px-6">
-      <div className="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-4 gap-12">
+  const ano = new Date().getFullYear()
 
-        {/* LOGO + DESCRIÇÃO */}
-        <div>
-          <h1 className="text-2xl font-bold text-white">Blindar Vidros</h1>
-          <p className="mt-4 text-sm leading-relaxed">
+  return (
+    <footer className="bg-carvao px-6 py-16 text-prata">
+      <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-2 lg:grid-cols-4">
+        {/* Marca */}
+        <div className="flex flex-col gap-4">
+          <p className="font-display text-2xl font-semibold uppercase tracking-[0.16em] text-mineral">
+            Blindar <span className="text-champagne">Vidros</span>
+          </p>
+          <p className="max-w-xs text-sm leading-relaxed">
             Soluções em vidro com qualidade e excelência há mais de 36 anos no mercado.
           </p>
-
-          {/* Social Icons */}
-          <div className="flex gap-4 mt-6">
-            <Link href="#" className="bg-gray-800 p-2 rounded-md hover:bg-blue-600 transition">
-              <Facebook size={18} />
-            </Link>
-            <Link href="#" className="bg-gray-800 p-2 rounded-md hover:bg-blue-600 transition">
-              <Instagram size={18} />
-            </Link>
-            <Link href="#" className="bg-gray-800 p-2 rounded-md hover:bg-blue-600 transition">
-              <Linkedin size={18} />
-            </Link>
-          </div>
         </div>
 
-        {/* LINKS RÁPIDOS */}
+        {/* Links */}
         <div>
-          <h3 className="text-white font-semibold mb-4">Links Rápidos</h3>
-          <ul className="space-y-2">
-            <li><Link href="/" className="hover:text-white">Início</Link></li>
-            <li><Link href="#services" className="hover:text-white">Serviços</Link></li>
-            <li><Link href="#about" className="hover:text-white">Sobre Nós</Link></li>
-            <li><Link href="#contato" className="hover:text-white">Contato</Link></li>
+          <h3 className="mb-4 text-xs font-semibold uppercase tracking-[0.22em] text-champagne">Navegação</h3>
+          <ul className="space-y-1 text-sm">
+            {[
+              ['Início', '#topo'],
+              ['Serviços', '#services'],
+              ['Projetos', '#projetos'],
+              ['Sobre nós', '#about'],
+              ['Contato', '#contato'],
+            ].map(([nome, href]) => (
+              <li key={nome}>
+                <Link href={href} className="inline-flex min-h-[36px] items-center transition-colors hover:text-white">
+                  {nome}
+                </Link>
+              </li>
+            ))}
           </ul>
         </div>
 
-        {/* SERVIÇOS */}
+        {/* Serviços */}
         <div>
-          <h3 className="text-white font-semibold mb-4">Serviços</h3>
-          <ul className="space-y-2">
+          <h3 className="mb-4 text-xs font-semibold uppercase tracking-[0.22em] text-champagne">Serviços</h3>
+          <ul className="space-y-2 text-sm">
             <li>Janelas e Portas</li>
             <li>Box para Banheiro</li>
             <li>Espelhos</li>
@@ -50,18 +48,14 @@ export default function Footer() {
           </ul>
         </div>
 
-        {/* CONTATO */}
+        {/* Contato */}
         <div>
-          <h3 className="text-white font-semibold mb-4">Contato</h3>
-          <ul className="space-y-3 text-sm">
-            <li className="flex gap-2 items-center">
-              <Phone size={16} /> (11) 4002-8922<br /> (11) 98765-4321
-            </li>
-            <li className="flex gap-2 items-center">
-              <Mail size={16} /> contato@blindarvidros.com.br
-            </li>
-            <li className="flex gap-2 items-start">
-              <MapPin size={16} />
+          <h3 className="mb-4 text-xs font-semibold uppercase tracking-[0.22em] text-champagne">Contato</h3>
+          <ul className="space-y-2 text-sm leading-relaxed">
+            <li>(15) 99753-3257</li>
+            <li>(11) 97448-1546</li>
+            <li className="break-words">contato@blindarvidros.com.br</li>
+            <li>
               Av. Paulista, 1000
               <br />
               São Paulo - SP, 01310-100
@@ -70,11 +64,9 @@ export default function Footer() {
         </div>
       </div>
 
-      {/* Linha inferior */}
-      <div className="border-t border-gray-700 mt-12 pt-6 text-center text-sm text-gray-400">
-        © 2025 Blindar Vidros. Todos os direitos reservados.
+      <div className="mx-auto mt-14 max-w-7xl border-t border-prata/20 pt-6 text-center text-sm text-prata/70">
+        © {ano} Blindar Vidros. Todos os direitos reservados.
       </div>
     </footer>
-  );
+  )
 }
-

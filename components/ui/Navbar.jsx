@@ -1,140 +1,126 @@
 'use client'
-import Image from 'next/image'
-import { useRef, useEffect, useState } from 'react'
+
+import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
-import { faTimes, faBars } from '@fortawesome/free-solid-svg-icons'
+import { Menu, X } from 'lucide-react'
 import ButtonPrimary from './Buttonprimary'
+
+const navigation = [
+  { name: 'Serviços', href: '#services' },
+  { name: 'Projetos', href: '#projetos' },
+  { name: 'Processo', href: '#processo' },
+  { name: 'Sobre', href: '#about' },
+  { name: 'Contato', href: '#contato' },
+]
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
-  const menuRef = useRef(null)
-  const buttonRef = useRef(null)
   const [showNavbar, setShowNavbar] = useState(true)
+  const headerRef = useRef(null)
   const lastScrollY = useRef(0)
 
-  const logoagt = '/agtvidroslogo.svg'
-
-  const navigation = [
-    { name: 'Home', href: '/' },
-    { name: 'Serviços', href: '#services' },
-    //{ name: 'Produtos', href: '/products' },
-    { name: 'Projetos', href: '#projetos' },
-    { name: 'Sobre Nós', href: '#about' },
-    { name: 'Contato', href: '#contato' },
-  ]
-
+  // Esconde ao rolar para baixo e volta ao rolar para cima
   useEffect(() => {
     function handleScroll() {
       const currentY = window.scrollY
 
-      if (menuOpen) {
-        setMenuOpen(false)
-      }
+      if (menuOpen) setMenuOpen(false)
 
-      if (currentY > lastScrollY.current && currentY > 50) {
+      if (currentY > lastScrollY.current && currentY > 80) {
         setShowNavbar(false)
       } else {
         setShowNavbar(true)
       }
-
       lastScrollY.current = currentY
     }
 
     window.addEventListener('scroll', handleScroll, { passive: true })
-
-    return () => {
-      window.removeEventListener('scroll', handleScroll)
-    }
+    return () => window.removeEventListener('scroll', handleScroll)
   }, [menuOpen])
 
+  // Fecha o menu ao clicar fora
   useEffect(() => {
     function handleClickOutside(event) {
-      const target = event.target
-      if (
-        menuOpen &&
-        menuRef.current &&
-        !menuRef.current.contains(target) &&
-        buttonRef.current &&
-        !buttonRef.current.contains(target)
-      ) {
+      if (menuOpen && headerRef.current && !headerRef.current.contains(event.target)) {
         setMenuOpen(false)
       }
     }
-
     document.addEventListener('mousedown', handleClickOutside)
-
-    return () => {
-      document.removeEventListener('mousedown', handleClickOutside)
-    }
+    return () => document.removeEventListener('mousedown', handleClickOutside)
   }, [menuOpen])
 
   return (
-    <nav
-      className={`bg-white shadow-md w-full fixed z-40 transition-transform duration-300 ${
+    <header
+      ref={headerRef}
+      className={`fixed inset-x-0 top-0 z-40 border-b border-prata bg-mineral/90 backdrop-blur-md transition-transform duration-500 ${
         showNavbar ? 'translate-y-0' : '-translate-y-full'
       }`}
     >
-      <div className=" px-2 sm:px-6 lg:px-16 py-2">
-        <div className="flex justify-between h-[4rem] items-center">
-          {/* Logo */}
-          <Link href="/">
-            <h1 className="font-semibold text-blue-800 text-[25px]" >BLINDAR</h1>
-          </Link>
+      <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-6">
+        {/* Logo */}
+        <Link href="#topo" aria-label="Blindar Vidros, início" className="flex items-center gap-3">
+          <span aria-hidden="true" className="relative block h-7 w-7 border border-azul">
+            <span className="absolute inset-0 bg-[linear-gradient(135deg,transparent_48%,#C6B38A_49%,#C6B38A_52%,transparent_53%)]" />
+          </span>
+          <span className="flex flex-col leading-none">
+            <span className="font-display text-[22px] font-semibold uppercase tracking-[0.16em] text-grafite">
+              Blindar
+            </span>
+            <span className="mt-1 text-[10px] font-semibold uppercase tracking-[0.5em] text-azul">
+              Vidros
+            </span>
+          </span>
+        </Link>
 
-          {/* Botão Mobile */}
-          <div className="md:hidden pr-0">
-            <button
-              ref={buttonRef}
-              onClick={() => setMenuOpen(!menuOpen)}
-              className="text-white text-2xl focus:outline-none"
-              aria-label="Toggle menu"
-            >
-              {menuOpen ? (
-                <FontAwesomeIcon icon={faTimes} />
-              ) : (
-                <FontAwesomeIcon icon={faBars} />
-              )}
-            </button>
-          </div>
-
-          {/* Menu Desktop */}
-          <div className="hidden md:flex space-x-6">
-            {navigation.map((item) => (
-              <Link
-                key={item.name}
-                href={item.href}
-                className="hover:text-blue-800 font-bold text-gray-500 transition"
-              >
-                {item.name}
-              </Link>
-            ))}
-          </div>
-          <ButtonPrimary/>
-        </div>
-      </div>
-
-      {/* Menu Mobile */}
-      {menuOpen && (
-        <div
-          ref={menuRef}
-          className={`md:hidden transform transition-all transition-ease-linear duration-5000 bg-blue-700 px-6 pt-6 space-y-7 shadow-md fixed z-50 top-[60px] sm:top-[59px] md:top-[44px] right-0 w-1/2 h-[27rem] ${
-            menuOpen ? 'translate-x-0 opacity-100' : 'translate-x-full opacity-0'
-          }`}
-        >
+        {/* Menu desktop */}
+        <nav className="hidden items-center gap-9 md:flex" aria-label="Principal">
           {navigation.map((item) => (
             <Link
               key={item.name}
               href={item.href}
-              className="block text-xl font-extrabold text-white hover:text-blue-800 transition"
-              onClick={() => setMenuOpen(false)}
+              className="relative inline-block py-3 text-sm tracking-wide text-carvao transition-colors hover:text-azul after:absolute after:bottom-2 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-champagne after:transition-transform after:duration-500 hover:after:scale-x-100"
             >
               {item.name}
             </Link>
           ))}
+        </nav>
+
+        <div className="hidden md:block">
+          <ButtonPrimary className="!min-h-[46px] !px-6 !text-xs">Solicitar orçamento</ButtonPrimary>
         </div>
-      )}
-    </nav>
+
+        {/* Botão do menu no celular */}
+        <button
+          type="button"
+          onClick={() => setMenuOpen(!menuOpen)}
+          className="flex h-11 w-11 items-center justify-center text-grafite md:hidden"
+          aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}
+          aria-expanded={menuOpen}
+        >
+          {menuOpen ? <X size={26} /> : <Menu size={26} />}
+        </button>
+      </div>
+
+      {/* Menu no celular */}
+      <div
+        className={`overflow-hidden bg-mineral transition-[max-height] duration-500 md:hidden ${
+          menuOpen ? 'max-h-[460px] border-t border-prata' : 'max-h-0'
+        }`}
+      >
+        <nav className="flex flex-col px-6 pb-6 pt-2" aria-label="Menu móvel">
+          {navigation.map((item) => (
+            <Link
+              key={item.name}
+              href={item.href}
+              onClick={() => setMenuOpen(false)}
+              className="border-b border-prata/70 py-4 font-display text-2xl text-grafite"
+            >
+              {item.name}
+            </Link>
+          ))}
+          <ButtonPrimary className="mt-6 w-full">Solicitar orçamento</ButtonPrimary>
+        </nav>
+      </div>
+    </header>
   )
 }
-
