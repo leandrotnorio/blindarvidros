@@ -16,7 +16,7 @@ export default function PrimarySetion() {
     >
       <div className="mx-auto grid max-w-7xl items-center gap-14 px-6 pb-20 pt-32 lg:grid-cols-12 lg:gap-10 lg:pb-28 lg:pt-40">
         <div className="flex flex-col gap-7 lg:col-span-7">
-          <div className="eyebrow">Engenharia em vidros · São Paulo</div>
+          <div className="eyebrow">Arquitetura em vidros · São Paulo</div>
 
           <h1 className="font-display text-[44px] font-normal leading-[1] tracking-[-0.02em] text-grafite [text-wrap:balance] md:text-[68px] lg:text-[88px]">
             O vidro como <em className="italic text-azul">obra de arquitetura.</em>

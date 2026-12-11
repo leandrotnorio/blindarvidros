@@ -51,7 +51,7 @@ export default function ProjetosSection() {
           <div className="flex max-w-2xl flex-col gap-5">
             <div className="eyebrow eyebrow-gold">Projetos</div>
             <h2 className="font-display text-4xl font-normal leading-[1.05] tracking-[-0.015em] [text-wrap:balance] md:text-6xl">
-              Obras que sustentam o nosso nome.
+              Obras que sustentam o nossa marca.
             </h2>
           </div>
 

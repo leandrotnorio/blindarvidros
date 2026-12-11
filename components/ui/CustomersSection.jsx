@@ -1,14 +1,13 @@
 import Image from 'next/image'
 
 const clientes = [
-  { nome: "Itaú", imagem: '/itaulogo.avif' },
-  { nome: 'Carrefour', imagem: '/carrefourlogo.svg' },
-  { nome: 'Riachuelo', imagem: '/riachuelo.svg' },
-  { nome: "Habib's", imagem: '/habibslogo.svg' },
-  { nome: 'O Boticário', imagem: '/o-boticario.svg' },
-  { nome: 'World Tennis', imagem: '/worldtennis.png' },
+  { nome: 'Itaú', imagem: '/itaulogo.avif', largura: 60, altura: 60, ajuste: 'cover' },
+  { nome: 'Carrefour', imagem: '/carrefourlogo.svg', largura: 78, altura: 50, ajuste: 'contain' },
+  { nome: 'Riachuelo', imagem: '/riachuelo.svg', largura: 132, altura: 45, ajuste: 'contain' },
+  { nome: "Habib's", imagem: '/habibslogo.svg', largura: 132, altura: 36, ajuste: 'contain' },
+  { nome: 'O Boticário', imagem: '/o-boticario.svg', largura: 120, altura: 60, ajuste: 'cover' },
+  { nome: 'World Tennis', imagem: '/worldtennis.png', largura: 112, altura: 46, ajuste: 'contain' },
 ]
-
 function Logos({ oculto = false }) {
   return (
     <div className="flex shrink-0 items-center" aria-hidden={oculto || undefined}>
@@ -35,7 +34,7 @@ export default function CustomersSection() {
           Empresas que já atendemos
         </p>
         <div className="min-w-0 flex-1 overflow-hidden [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
-          <div className="flex w-max animate-marquee hover:[animation-play-state:paused] motion-reduce:w-auto motion-reduce:animate-none motion-reduce:flex-wrap">
+          <div className="flex w-max animate-[marquee_22s_linear_infinite] motion-reduce:w-auto motion-reduce:animate-none motion-reduce:flex-wrap">
             <Logos />
             <Logos oculto />
           </div>

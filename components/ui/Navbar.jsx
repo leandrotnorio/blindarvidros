@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { Menu, X } from 'lucide-react'
 import ButtonPrimary from './Buttonprimary'
+import Image from 'next/image'
 
 const navigation = [
   { name: 'Serviços', href: '#services' },
@@ -59,17 +60,7 @@ export default function Navbar() {
       <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-6">
         {/* Logo */}
         <Link href="#topo" aria-label="Blindar Vidros, início" className="flex items-center gap-3">
-          <span aria-hidden="true" className="relative block h-7 w-7 border border-azul">
-            <span className="absolute inset-0 bg-[linear-gradient(135deg,transparent_48%,#C6B38A_49%,#C6B38A_52%,transparent_53%)]" />
-          </span>
-          <span className="flex flex-col leading-none">
-            <span className="font-display text-[22px] font-semibold uppercase tracking-[0.16em] text-grafite">
-              Blindar
-            </span>
-            <span className="mt-1 text-[10px] font-semibold uppercase tracking-[0.5em] text-azul">
-              Vidros
-            </span>
-          </span>
+          <Image src="/blindarsemfundo.png" alt="Blindar Vidros" width={250} height={100} />
         </Link>
 
         {/* Menu desktop */}

@@ -1,4 +1,5 @@
 import Link from 'next/link'
+import Image from 'next/image'
 
 export default function Footer() {
   const ano = new Date().getFullYear()
@@ -8,9 +9,9 @@ export default function Footer() {
       <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-2 lg:grid-cols-4">
         {/* Marca */}
         <div className="flex flex-col gap-4">
-          <p className="font-display text-2xl font-semibold uppercase tracking-[0.16em] text-mineral">
-            Blindar <span className="text-champagne">Vidros</span>
-          </p>
+          <Link href="#topo" aria-label="Blindar Vidros, início" className="flex items-center gap-3">
+          <Image src="/blindarsemfundo.png" alt="Blindar Vidros" width={200} height={200} />
+          </Link>
           <p className="max-w-xs text-sm leading-relaxed">
             Soluções em vidro com qualidade e excelência há mais de 36 anos no mercado.
           </p>
