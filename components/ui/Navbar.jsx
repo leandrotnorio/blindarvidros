@@ -104,7 +104,7 @@ export default function Navbar() {
               key={item.name}
               href={item.href}
               onClick={() => setMenuOpen(false)}
-              className="border-b border-prata/70 py-4 font-display text-2xl text-prata"
+              className="border-b border-prata/70 py-4 font-display text-2xl text-champagne transition-colors hover:text-prata"
             >
               {item.name}
             </Link>
