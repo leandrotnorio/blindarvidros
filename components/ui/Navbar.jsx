@@ -94,7 +94,7 @@ export default function Navbar() {
 
       {/* Menu no celular */}
       <div
-        className={`overflow-hidden bg-mineral transition-[max-height] duration-500 md:hidden ${
+        className={`overflow-hidden bg-grafite transition-[max-height] duration-500 md:hidden ${
           menuOpen ? 'max-h-[460px] border-t border-prata' : 'max-h-0'
         }`}
       >
