@@ -53,7 +53,7 @@ export default function Navbar() {
   return (
     <header
       ref={headerRef}
-      className={`fixed inset-x-0 top-0 z-40 border-b border-prata bg-mineral/90 backdrop-blur-md transition-transform duration-500 ${
+      className={`fixed inset-x-0 top-0 z-40 border-b border-prata bg-grafite backdrop-blur-md transition-transform duration-500 ${
         showNavbar ? 'translate-y-0' : '-translate-y-full'
       }`}
     >
@@ -69,7 +69,7 @@ export default function Navbar() {
             <Link
               key={item.name}
               href={item.href}
-              className="relative inline-block py-3 text-sm tracking-wide text-carvao transition-colors hover:text-azul after:absolute after:bottom-2 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-champagne after:transition-transform after:duration-500 hover:after:scale-x-100"
+              className="relative inline-block py-3 text-sm tracking-wide text-prata transition-colors hover:text-azul after:absolute after:bottom-2 after:left-0 after:h-px after:w-full after:origin-left after:scale-x-0 after:bg-champagne after:transition-transform after:duration-500 hover:after:scale-x-100"
             >
               {item.name}
             </Link>
@@ -84,7 +84,7 @@ export default function Navbar() {
         <button
           type="button"
           onClick={() => setMenuOpen(!menuOpen)}
-          className="flex h-11 w-11 items-center justify-center text-grafite md:hidden"
+          className="flex h-11 w-11 items-center justify-center text-prata md:hidden"
           aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}
           aria-expanded={menuOpen}
         >
@@ -104,7 +104,7 @@ export default function Navbar() {
               key={item.name}
               href={item.href}
               onClick={() => setMenuOpen(false)}
-              className="border-b border-prata/70 py-4 font-display text-2xl text-grafite"
+              className="border-b border-prata/70 py-4 font-display text-2xl text-prata"
             >
               {item.name}
             </Link>
