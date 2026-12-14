@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from 'react'
 import Link from 'next/link'
 import { Menu, X } from 'lucide-react'
 import ButtonPrimary from './Buttonprimary'
+import PortalLoginLink from './PortalLoginLink'
 import Image from 'next/image'
 
 const navigation = [
@@ -60,7 +61,13 @@ export default function Navbar() {
       <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-6">
         {/* Logo */}
         <Link href="#topo" aria-label="Blindar Vidros, início" className="flex items-center gap-3">
-          <Image src="/blindarsemfundo.png" alt="Blindar Vidros" width={250} height={100} />
+          <Image
+            src="/blindarsemfundo.png"
+            alt="Blindar Vidros"
+            width={250}
+            height={100}
+            className="h-auto w-[190px] sm:w-[250px]"
+          />
         </Link>
 
         {/* Menu desktop */}
@@ -76,20 +83,24 @@ export default function Navbar() {
           ))}
         </nav>
 
-        <div className="hidden md:block">
+        <div className="hidden items-center gap-5 md:flex">
+          <PortalLoginLink />
           <ButtonPrimary className="!min-h-[46px] !px-6 !text-xs">Solicitar orçamento</ButtonPrimary>
         </div>
 
-        {/* Botão do menu no celular */}
-        <button
-          type="button"
-          onClick={() => setMenuOpen(!menuOpen)}
-          className="flex h-11 w-11 items-center justify-center text-prata md:hidden"
-          aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}
-          aria-expanded={menuOpen}
-        >
-          {menuOpen ? <X size={26} /> : <Menu size={26} />}
-        </button>
+        {/* Celular: acesso do cliente ao lado do botão do menu */}
+        <div className="flex items-center gap-1 md:hidden">
+          <PortalLoginLink className="w-11" />
+          <button
+            type="button"
+            onClick={() => setMenuOpen(!menuOpen)}
+            className="flex h-11 w-11 items-center justify-center text-prata"
+            aria-label={menuOpen ? 'Fechar menu' : 'Abrir menu'}
+            aria-expanded={menuOpen}
+          >
+            {menuOpen ? <X size={26} /> : <Menu size={26} />}
+          </button>
+        </div>
       </div>
 
       {/* Menu no celular */}
