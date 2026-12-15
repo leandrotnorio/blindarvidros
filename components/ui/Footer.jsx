@@ -9,7 +9,7 @@ export default function Footer() {
       <div className="mx-auto grid max-w-7xl gap-12 md:grid-cols-2 lg:grid-cols-4">
         {/* Marca */}
         <div className="flex flex-col gap-4">
-          <Link href="#topo" aria-label="Blindar Vidros, início" className="flex items-center gap-3">
+          <Link href="/#topo" aria-label="Blindar Vidros, início" className="flex items-center gap-3">
           <Image src="/blindarsemfundo.png" alt="Blindar Vidros" width={200} height={200} />
           </Link>
           <p className="max-w-xs text-sm leading-relaxed">
@@ -22,11 +22,11 @@ export default function Footer() {
           <h3 className="mb-4 text-xs font-semibold uppercase tracking-[0.22em] text-champagne">Navegação</h3>
           <ul className="space-y-1 text-sm">
             {[
-              ['Início', '#topo'],
-              ['Serviços', '#services'],
-              ['Projetos', '#projetos'],
-              ['Sobre nós', '#about'],
-              ['Contato', '#contato'],
+              ['Início', '/#topo'],
+              ['Serviços', '/#services'],
+              ['Projetos', '/#projetos'],
+              ['Sobre nós', '/#about'],
+              ['Contato', '/#contato'],
             ].map(([nome, href]) => (
               <li key={nome}>
                 <Link href={href} className="inline-flex min-h-[36px] items-center transition-colors hover:text-white">
