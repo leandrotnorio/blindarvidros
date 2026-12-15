@@ -61,12 +61,15 @@ export default function Navbar() {
       <div className="mx-auto flex h-[72px] max-w-7xl items-center justify-between gap-4 px-6">
         {/* Logo */}
         <Link href="#topo" aria-label="Blindar Vidros, início" className="flex items-center gap-3">
+          {/* Altura fixa menor que a barra (72 px): a logo fica centralizada, com folga */}
           <Image
             src="/blindarsemfundo.png"
             alt="Blindar Vidros"
-            width={250}
-            height={100}
-            className="h-auto w-[190px] sm:w-[250px]"
+            width={2141}
+            height={734}
+            priority
+            sizes="(min-width: 768px) 180px, 130px"
+            className="h-11 w-auto md:h-[60px]"
           />
         </Link>
 
