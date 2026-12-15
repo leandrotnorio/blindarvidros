@@ -2,10 +2,7 @@ import { CircleUserRound } from 'lucide-react'
 import { portalLoginUrl } from '../../utils/portal'
 
 // Ícone de acesso ao portal do cliente, ao lado do menu.
-// Só aparece quando o endereço do portal está configurado.
 export default function PortalLoginLink({ className = '', onClick }) {
-  if (!portalLoginUrl) return null
-
   return (
     <a
       href={portalLoginUrl}
